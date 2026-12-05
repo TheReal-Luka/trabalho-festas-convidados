@@ -1,8 +1,36 @@
-﻿// Componente raiz. As rotas entram na Fase 3.
-export default function App() {
+﻿import { Route, Routes } from 'react-router-dom'
+import { Toaster } from 'sonner'
+import Layout from './components/layout/Layout'
+import RotaProtegida from './components/routes/RotaProtegida'
+import RotaPublica from './components/routes/RotaPublica'
+import Login from './pages/Login'
+import Cadastro from './pages/Cadastro'
+import Dashboard from './pages/Dashboard'
+import AcessoNegado from './pages/AcessoNegado'
+import NaoEncontrada from './pages/NaoEncontrada'
+
+// Rotas da aplicação. As de eventos e admin entram nas próximas fases.
+function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-brand-600">🎉 Festas & Convidados</h1>
-    </div>
+    <>
+      <Routes>
+        {/* Públicas: quem já está logado é redirecionado para "/" */}
+        <Route path="/login" element={<RotaPublica><Login /></RotaPublica>} />
+        <Route path="/cadastro" element={<RotaPublica><Cadastro /></RotaPublica>} />
+
+        {/* Privadas: Layout (Navbar + Outlet) só aparece com login */}
+        <Route element={<RotaProtegida><Layout /></RotaProtegida>}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/acesso-negado" element={<AcessoNegado />} />
+        </Route>
+
+        <Route path="*" element={<NaoEncontrada />} />
+      </Routes>
+
+      {/* Toasts (mensagens de sucesso/erro) aparecem aqui */}
+      <Toaster richColors position="top-right" />
+    </>
   )
 }
+
+export default App
