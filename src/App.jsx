@@ -10,6 +10,12 @@ import Eventos from './pages/Eventos'
 import NovoEvento from './pages/NovoEvento'
 import EventoDetalhe from './pages/EventoDetalhe'
 import EditarEvento from './pages/EditarEvento'
+import AdminLayout from './components/layout/AdminLayout'
+import RotaAdmin from './components/routes/RotaAdmin'
+import AdminPainel from './pages/admin/AdminPainel'
+import AdminEventos from './pages/admin/AdminEventos'
+import AdminCategorias from './pages/admin/AdminCategorias'
+import AdminUsuarios from './pages/admin/AdminUsuarios'
 import AcessoNegado from './pages/AcessoNegado'
 import NaoEncontrada from './pages/NaoEncontrada'
 
@@ -30,6 +36,14 @@ function App() {
           <Route path="/eventos/:id" element={<EventoDetalhe />} />
           <Route path="/eventos/:id/editar" element={<EditarEvento />} />
           <Route path="/acesso-negado" element={<AcessoNegado />} />
+
+          {/* Área admin: rotas aninhadas dentro de RotaAdmin + AdminLayout (abas + Outlet) */}
+          <Route path="/admin" element={<RotaAdmin><AdminLayout /></RotaAdmin>}>
+            <Route index element={<AdminPainel />} />
+            <Route path="eventos" element={<AdminEventos />} />
+            <Route path="categorias" element={<AdminCategorias />} />
+            <Route path="usuarios" element={<AdminUsuarios />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NaoEncontrada />} />

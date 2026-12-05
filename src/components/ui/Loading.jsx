@@ -4,11 +4,10 @@ import { Loader2 } from 'lucide-react'
 function Loading({ texto = 'Carregando...', tela = false }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-2 text-brand-600 ${
-        tela ? 'min-h-screen' : 'py-12'
-      }`}
+      role="status"
+      className={`flex flex-col items-center justify-center gap-3 ${tela ? 'min-h-screen' : 'py-16'}`}
     >
-      <Loader2 className="h-8 w-8 animate-spin" />
+      <Loader2 className="h-7 w-7 animate-spin text-brand-600" aria-hidden="true" />
       <p className="text-sm text-gray-500">{texto}</p>
     </div>
   )

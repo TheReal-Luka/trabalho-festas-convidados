@@ -52,9 +52,9 @@ function Login() {
     <main className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
-          <PartyPopper className="mx-auto h-10 w-10 text-accent-500" />
-          <h1 className="mt-2 text-2xl font-bold text-brand-700">Festas & Convidados</h1>
-          <p className="text-sm text-gray-500">Entre para organizar seus eventos</p>
+          <PartyPopper className="mx-auto h-8 w-8 text-accent-500" />
+          <h1 className="mt-3 text-4xl font-bold text-brand-700">Festas & Convidados</h1>
+          <p className="mt-1 text-gray-500">Entre para organizar seus eventos</p>
         </div>
 
         <Card>

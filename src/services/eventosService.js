@@ -13,6 +13,22 @@ export async function listarMeusEventos(userId) {
   return data
 }
 
+// Eventos com convidados e despesas embutidos, para somar totais (dashboard e admin).
+// Com userId: só os do usuário. Sem userId: todos que o RLS deixar ver
+// (para o usuário comum seria só os dele; para o admin, os de todo mundo).
+export async function listarEventosComTotais(userId) {
+  let consulta = supabase
+    .from('eventos')
+    .select('id_evento, user_id, nome, data_evento, status, capacidade, convidados(confirmado), despesas_eventos(valor)')
+    .order('data_evento', { ascending: true })
+
+  if (userId) consulta = consulta.eq('user_id', userId)
+
+  const { data, error } = await consulta
+  if (error) throw error
+  return data
+}
+
 // Busca um evento pelo id. Se não existir OU o RLS esconder, volta null.
 export async function buscarEvento(id) {
   if (!Number.isInteger(Number(id))) return null

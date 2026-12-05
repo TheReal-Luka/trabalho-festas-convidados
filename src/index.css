@@ -1,16 +1,114 @@
-﻿@import "tailwindcss";
+﻿@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+@import "tailwindcss";
 
-/* Cores do tema festivo (roxo/rosa) */
+/* =====================================================================
+   DESIGN TOKENS — estilo festivo, mas editorial: ameixa + coral sobre
+   neutros "quentes" (levemente rosados). Cores em OKLCH.
+   Regras seguidas: sem preto/cinza puro (todo neutro é tingido), sem
+   gradientes, contraste AA (texto 4.5:1, controles/foco 3:1), sombras
+   com deslocamento e blur, movimento curto e sem "bounce".
+   Reescrevemos os nomes que o projeto já usa (brand, accent, gray, white),
+   então todos os componentes herdam a nova identidade.
+   ===================================================================== */
 @theme {
-  --color-brand-50: #faf5ff;
-  --color-brand-100: #f3e8ff;
-  --color-brand-500: #a855f7;
-  --color-brand-600: #9333ea;
-  --color-brand-700: #7e22ce;
-  --color-accent-500: #ec4899;
-  --color-accent-600: #db2777;
+  /* Tipografia: títulos com personalidade + texto de leitura limpo */
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Marca: ameixa/violeta profundo (nunca roxo "néon") */
+  --color-brand-50: oklch(0.97 0.014 320);
+  --color-brand-100: oklch(0.935 0.03 320);
+  --color-brand-200: oklch(0.88 0.06 320);
+  --color-brand-500: oklch(0.58 0.2 320);
+  --color-brand-600: oklch(0.5 0.21 320); /* botões: 6.4:1 com texto claro */
+  --color-brand-700: oklch(0.43 0.18 320);
+  --color-brand-800: oklch(0.35 0.14 320);
+
+  /* Acento: coral/rosa, usado com economia (selos, destaques, alertas de lotação) */
+  --color-accent-50: oklch(0.97 0.02 15);
+  --color-accent-500: oklch(0.58 0.2 15); /* 4.9:1 com texto claro */
+  --color-accent-600: oklch(0.52 0.2 15);
+
+  /* Neutros tingidos pelo matiz da marca (substituem o cinza padrão) */
+  --color-white: oklch(0.995 0.004 320); /* superfícies: branco levemente quente */
+  --color-gray-50: oklch(0.975 0.008 320); /* fundo da página */
+  --color-gray-100: oklch(0.955 0.01 320);
+  --color-gray-200: oklch(0.915 0.012 320); /* bordas suaves, divisórias */
+  --color-gray-300: oklch(0.72 0.02 320); /* bordas de campos (≥3:1) */
+  --color-gray-400: oklch(0.56 0.025 320); /* texto auxiliar pequeno (≥4.5:1) */
+  --color-gray-500: oklch(0.5 0.028 320);
+  --color-gray-600: oklch(0.42 0.03 320);
+  --color-gray-700: oklch(0.35 0.035 320);
+  --color-gray-800: oklch(0.28 0.04 320); /* texto principal */
+  --color-gray-900: oklch(0.22 0.045 320);
+
+  /* Sombras tingidas, com deslocamento e blur (sem halo e sem sombra dura) */
+  --shadow-card: 0 1px 2px oklch(0.3 0.06 320 / 0.06), 0 6px 20px -8px oklch(0.3 0.08 320 / 0.12);
+  --shadow-lift: 0 2px 4px oklch(0.3 0.06 320 / 0.06), 0 14px 32px -10px oklch(0.3 0.08 320 / 0.2);
+  --shadow-modal: 0 24px 60px -12px oklch(0.25 0.08 320 / 0.35);
+
+  /* Movimento: ease-out exponencial, nada de bounce/elastic */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-in: fade-in 220ms var(--ease-out-expo) both;
+  --animate-modal-in: modal-in 240ms var(--ease-out-expo) both;
+  --animate-backdrop-in: fade-in 180ms ease-out both;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes modal-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
-body {
-  @apply bg-gray-50 text-gray-800 antialiased;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-gray-50 font-sans text-base text-gray-800 antialiased;
+    line-height: 1.55;
+  }
+
+  /* Títulos: fonte de display, tracking levemente fechado, quebra equilibrada */
+  h1, h2, h3 {
+    @apply font-display text-gray-900;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-gray-900);
+  }
+
+  /* Foco de teclado sempre visível (contraste ≥3:1) */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+
+  /* Números alinhados em colunas (valores em R$, contadores) */
+  table, .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Quem prefere menos movimento recebe transições praticamente instantâneas */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

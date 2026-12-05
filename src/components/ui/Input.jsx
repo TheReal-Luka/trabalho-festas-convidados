@@ -8,12 +8,12 @@ function Input({ label, name, erro, ...resto }) {
       <input
         id={name}
         name={name}
-        className={`mt-1 w-full rounded-lg border bg-white p-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-500 ${
-          erro ? 'border-red-400' : 'border-gray-300'
+        className={`mt-1.5 min-h-11 w-full rounded-xl border bg-white px-3.5 py-2 text-base text-gray-900 transition-colors duration-150 placeholder:text-gray-400 hover:border-gray-400 focus:border-brand-600 sm:min-h-10 sm:text-sm ${
+          erro ? 'border-red-700' : 'border-gray-300'
         }`}
         {...resto}
       />
-      {erro && <p className="mt-1 text-xs text-red-600">{erro}</p>}
+      {erro && <p className="mt-1.5 text-sm text-red-700">{erro}</p>}
     </div>
   )
 }

@@ -41,7 +41,7 @@ function EditarEvento() {
 
   return (
     <section className="mx-auto max-w-2xl">
-      <h1 className="mb-6 text-2xl font-bold">Editar evento</h1>
+      <h1 className="mb-6 text-3xl font-bold">Editar evento</h1>
       <EventoForm
         valoresIniciais={evento}
         onSalvar={handleSalvar}

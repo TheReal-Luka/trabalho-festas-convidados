@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import {
   listarMeusEventos,
+  listarEventosComTotais,
   buscarEvento,
   criarEvento,
   atualizarEvento,
@@ -15,6 +16,15 @@ export function useEventos(userId) {
     queryKey: ['eventos', userId],
     queryFn: () => listarMeusEventos(userId),
     enabled: !!userId,
+  })
+}
+
+// Sem userId = todos os eventos que o RLS permitir (admin vê todos). A chave começa com
+// 'eventos', então qualquer invalidateQueries(['eventos']) também recarrega estes totais.
+export function useEventosComTotais(userId) {
+  return useQuery({
+    queryKey: ['eventos', 'totais', userId ?? 'todos'],
+    queryFn: () => listarEventosComTotais(userId),
   })
 }
 

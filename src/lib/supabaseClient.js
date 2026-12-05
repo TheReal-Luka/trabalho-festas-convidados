@@ -10,3 +10,10 @@ if (!url || !anonKey) {
 }
 
 export const supabase = createClient(url, anonKey)
+
+// SOMENTE em desenvolvimento (npm run dev): deixa o cliente acessível no Console do
+// navegador para os testes de permissão (docs/TESTES_PERMISSAO.md). No build de produção
+// (Vercel) import.meta.env.DEV é false e este trecho é descartado.
+if (import.meta.env.DEV) {
+  window.supabase = supabase
+}

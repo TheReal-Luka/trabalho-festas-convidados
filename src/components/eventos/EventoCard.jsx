@@ -37,21 +37,21 @@ function EventoCard({ evento, onExcluir }) {
       <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
         <Link
           to={`/eventos/${evento.id_evento}`}
-          className="text-sm font-semibold text-brand-600 hover:underline"
+          className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-700 underline-offset-4 hover:underline sm:min-h-10"
         >
           Ver detalhes
         </Link>
         <div className="flex gap-1">
           <Link
             to={`/eventos/${evento.id_evento}/editar`}
-            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+            className="inline-flex size-11 items-center justify-center rounded-xl text-gray-500 transition-colors duration-150 hover:bg-gray-100 sm:size-10"
             aria-label="Editar"
           >
             <Pencil className="h-4 w-4" />
           </Link>
           <button
             onClick={() => onExcluir(evento)}
-            className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+            className="inline-flex size-11 items-center justify-center rounded-xl text-red-700 transition-colors duration-150 hover:bg-red-50 sm:size-10"
             aria-label="Excluir"
           >
             <Trash2 className="h-4 w-4" />

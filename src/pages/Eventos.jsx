@@ -32,7 +32,7 @@ function Eventos() {
   // Cabeçalho comum a todos os estados da tela.
   const cabecalho = (
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-bold">Meus eventos</h1>
+      <h1 className="text-3xl font-bold">Meus eventos</h1>
       <Link
         to="/eventos/novo"
         className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
@@ -67,7 +67,7 @@ function Eventos() {
         <>
           <div className="mb-6 grid gap-3 sm:grid-cols-[1fr_200px]">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-9 h-4 w-4 text-gray-400" />
+              <Search className="pointer-events-none absolute left-3 top-10 h-4 w-4 text-gray-400" />
               <Input
                 label="Buscar por nome"
                 name="busca"

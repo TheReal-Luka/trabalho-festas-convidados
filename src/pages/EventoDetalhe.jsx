@@ -4,6 +4,8 @@ import { CalendarDays, MapPin, Users, Pencil, Trash2, ArrowLeft, Eye } from 'luc
 import { useAuth } from '../contexts/AuthContext'
 import { useEvento, useExcluirEvento } from '../hooks/useEventos'
 import StatusBadge from '../components/eventos/StatusBadge'
+import AbaConvidados from '../components/convidados/AbaConvidados'
+import AbaDespesas from '../components/despesas/AbaDespesas'
 import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
 import Loading from '../components/ui/Loading'
@@ -47,7 +49,8 @@ function EventoDetalhe() {
 
   return (
     <section>
-      <Link to="/eventos" className="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-600">
+      {/* O admin que veio da tabela volta para ela; o dono volta para a própria lista */}
+      <Link to={ehDono ? '/eventos' : '/admin/eventos'} className="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-brand-600">
         <ArrowLeft className="h-4 w-4" /> Voltar
       </Link>
 
@@ -60,7 +63,7 @@ function EventoDetalhe() {
       <Card>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold">{evento.nome}</h1>
+            <h1 className="text-3xl font-bold">{evento.nome}</h1>
             <div className="mt-1">
               <StatusBadge status={evento.status} />
             </div>
@@ -94,13 +97,13 @@ function EventoDetalhe() {
         </ul>
       </Card>
 
-      {/* Abas: um State decide qual conteúdo aparece. O conteúdo real entra na Fase 5. */}
+      {/* Abas: um State decide qual conteúdo aparece. */}
       <div className="mt-6 flex gap-2 border-b border-gray-200">
         {['convidados', 'despesas'].map((nome) => (
           <button
             key={nome}
             onClick={() => setAba(nome)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold capitalize ${
+            className={`-mb-px min-h-11 border-b-2 px-4 py-2.5 text-sm font-semibold capitalize transition-colors duration-150 ${
               aba === nome
                 ? 'border-brand-600 text-brand-700'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -112,10 +115,11 @@ function EventoDetalhe() {
       </div>
 
       <div className="mt-4">
+        {/* As abas recebem "podeEditar": só o dono altera; o admin só acompanha */}
         {aba === 'convidados' ? (
-          <EmptyState titulo="Convidados" descricao="Esta aba será implementada na próxima fase." />
+          <AbaConvidados evento={evento} podeEditar={ehDono} />
         ) : (
-          <EmptyState titulo="Despesas" descricao="Esta aba será implementada na próxima fase." />
+          <AbaDespesas evento={evento} podeEditar={ehDono} />
         )}
       </div>
 

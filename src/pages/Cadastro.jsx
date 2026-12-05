@@ -54,9 +54,9 @@ function Cadastro() {
     <main className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
-          <PartyPopper className="mx-auto h-10 w-10 text-accent-500" />
-          <h1 className="mt-2 text-2xl font-bold text-brand-700">Criar conta</h1>
-          <p className="text-sm text-gray-500">Comece a organizar suas festas</p>
+          <PartyPopper className="mx-auto h-8 w-8 text-accent-500" />
+          <h1 className="mt-3 text-4xl font-bold text-brand-700">Criar conta</h1>
+          <p className="mt-1 text-gray-500">Comece a organizar suas festas</p>
         </div>
 
         <Card>
